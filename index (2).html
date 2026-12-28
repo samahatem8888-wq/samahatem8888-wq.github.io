@@ -387,6 +387,15 @@ html.modal-open,html.modal-open body{overflow:hidden}
 @media print{
   .detail{display:none !important}
 }
+
+/* ---------- portrait ---------- */
+.name-row{display:flex;align-items:center;gap:1.35rem;margin:0 0 1.3rem}
+.name-row h1{margin:0}
+.portrait{width:104px;height:104px;flex:0 0 auto;border-radius:24px;object-fit:cover;border:1px solid var(--line);box-shadow:var(--shadow)}
+@media (max-width:600px){
+  .name-row{gap:.85rem;margin-bottom:1.1rem}
+  .portrait{width:76px;height:76px;border-radius:17px}
+}
 </style>
 <script type="application/ld+json">
 {
@@ -434,7 +443,10 @@ html.modal-open,html.modal-open body{overflow:hidden}
       <div class="hero-grid">
         <div>
           <p class="eyebrow"><span class="dot"></span>Alexandria, Egypt · Open to Summer 2027 internships</p>
-          <h1>Sama Hatem<br><em>data, made legible.</em></h1>
+          <div class="name-row">
+            <img class="portrait" src="sama-hatem.webp" alt="Sama Hatem" width="104" height="104" decoding="async">
+            <h1>Sama Hatem<br><em>data, made legible.</em></h1>
+          </div>
           <p class="lede">Computer Science &amp; Information Technology student at E-JUST, working toward data analysis with Python, SQL and Power BI.</p>
           <p class="sub">I clean and prepare data, write the SQL behind a question, and build the dashboard that answers it. C++ and Java underneath, so the data work sits on a programming base rather than on spreadsheets alone.</p>
           <div class="cta">
@@ -731,7 +743,7 @@ html.modal-open,html.modal-open body{overflow:hidden}
       <p class="detail-meta"><span>Travel planning web app</span><span>Web course project, E-JUST</span><span>2026</span></p>
       <p class="detail-lead">A travel site that keeps destinations, flights and hotels in one place, and turns them into a trip with a cost attached. The budget is added up on the server, not in the browser, so the number a visitor sees comes from the same data the site is built on.</p>
         <figure>
-          <img src="gotrip-destinations.webp" width="1120" height="880" alt="The GoTrip destinations page: a search box, travel style and budget filters, and a grid of destination cards for Hurgahda, Cairo, Luxor and others, each with an Explore button and a save control." loading="lazy" decoding="async">
+          <img src="gotrip-explore.webp" width="1120" height="880" alt="The GoTrip destinations page: a search box, travel style and budget filters, and a grid of destination cards for Hurgahda, Cairo, Luxor and others, each with an Explore button and a save control." loading="lazy" decoding="async">
           <figcaption>Browsing destinations: search, filter by travel style and budget, and save a place with the heart.</figcaption>
         </figure>
         <figure>
@@ -739,7 +751,7 @@ html.modal-open,html.modal-open body{overflow:hidden}
           <figcaption>Sample flights to Hurgahda, cheapest first, with times, duration and price per traveller. The page labels them as demo data rather than live fares.</figcaption>
         </figure>
         <figure>
-          <img src="gotrip-itinerary.webp" width="1120" height="880" alt="A saved GoTrip itinerary for Hurgahda, four days with activities listed by day, the flight and hotel shown in a trip overview panel, and an estimated total of $520." loading="lazy" decoding="async">
+          <img src="gotrip-plan.webp" width="1120" height="880" alt="A saved GoTrip itinerary for Hurgahda, four days with activities listed by day, the flight and hotel shown in a trip overview panel, and an estimated total of $520." loading="lazy" decoding="async">
           <figcaption>A saved four-day Hurgahda itinerary: the flight and hotel chosen, the days filled in, and the $520 estimated total in the corner.</figcaption>
         </figure>
       <h3>What it does</h3>
