@@ -1,0 +1,780 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sama Hatem — data, made legible</title>
+<meta name="description" content="Sama Hatem, Computer Science and Information Technology student at E-JUST: data analysis with Python, SQL and Power BI, and seven projects with the detail behind each one.">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --cream:#EFF3FF;--ink:#08519C;--sand:#C6DBEF;--navy:#08519C;
+  --blue1:#3182BD;--blue2:#08519C;
+  --muted:#08519C;--onblue:#08519C;
+  --line:#9ECAE1;--line-blue:#9ECAE1;
+  --wrap:1180px;--radius:22px;
+  --sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --display:"Helvetica Neue",Arial,sans-serif;
+}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+.wrap{width:min(var(--wrap),100% - 2.5rem);margin-inline:auto}
+.display{font-family:var(--display);font-weight:800;letter-spacing:-.045em;line-height:.94;text-wrap:balance}
+.eyebrow{font-size:.75rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;margin:0}
+
+/* ---------- nav ---------- */
+.nav{position:fixed;top:1.1rem;left:0;right:0;z-index:60;display:flex;justify-content:center;pointer-events:none}
+.nav-pill{pointer-events:auto;display:flex;align-items:center;gap:.15rem;padding:.35rem .35rem .35rem .9rem;
+  border-radius:999px;background:#08519C;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border:1px solid #3182BD;box-shadow:0 10px 30px rgba(8,81,156,.18)}
+.nav-brand{font-family:var(--display);font-weight:800;letter-spacing:-.03em;font-size:1rem;color:#fff;text-decoration:none;margin-right:.5rem;white-space:nowrap}
+.nav-links{display:flex;align-items:center;gap:.1rem;list-style:none;margin:0;padding:0}
+.nav-links a{display:block;padding:.5rem .8rem;border-radius:999px;color:#EFF3FF;text-decoration:none;font-size:.9rem;opacity:.9}
+.nav-links a:hover,.nav-links a:focus-visible{background:#3182BD;opacity:1}
+.nav-cta{margin-left:.35rem;background:#EFF3FF;color:#08519C;text-decoration:none;font-weight:600;font-size:.85rem;
+  padding:.55rem 1rem;border-radius:999px;display:inline-flex;align-items:center;gap:.4rem;white-space:nowrap}
+.nav-cta svg{width:14px;height:14px}
+@media (max-width:900px){
+  .nav{top:auto;bottom:.9rem}
+  .nav-pill{padding:.3rem;gap:0}
+  .nav-brand{display:none}
+  .nav-links a{padding:.6rem .7rem;font-size:.85rem}
+  .nav-links li:nth-child(n+5){display:none}
+  .nav-cta{margin-left:.15rem;padding:.55rem .8rem;font-size:.8rem}
+}
+
+/* ---------- hero ---------- */
+.hero{position:relative;overflow:hidden;color:#08519C;
+  background:linear-gradient(180deg,#EFF3FF 0%,#C6DBEF 62%,#9ECAE1 100%);
+  padding:9rem 0 0}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.35;
+  background-image:radial-gradient(rgba(8,81,156,.16) 1px,transparent 1px);background-size:22px 22px;
+  mask-image:linear-gradient(180deg,rgba(0,0,0,.6),transparent 70%)}
+.hero-inner{position:relative;z-index:2;display:grid;grid-template-columns:1.35fr .65fr;gap:clamp(2rem,5vw,4rem);align-items:start}
+.hero .eyebrow{color:#3182BD;margin-bottom:1.4rem}
+.hero h1{font-size:clamp(3rem,8.4vw,6.6rem);margin:0 0 1.4rem;color:#08519C}
+.hero h1 em{font-style:normal;color:#3182BD}
+.hero .lede{font-size:clamp(1.05rem,1.6vw,1.3rem);color:#08519C;max-width:34ch;margin:0 0 1rem}
+.hero .sub{color:#08519C;max-width:46ch;margin:0 0 2rem}
+.cta-row{display:flex;flex-wrap:wrap;gap:.7rem;margin-bottom:2.6rem}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.8rem 1.25rem;border-radius:999px;
+  font-weight:600;font-size:.9rem;letter-spacing:.02em;text-decoration:none;border:1px solid transparent;transition:transform .15s ease,background-color .15s ease}
+.btn svg{width:15px;height:15px}
+.btn-white{background:#08519C;color:#EFF3FF}
+.btn-white:hover{transform:translateY(-1px)}
+.btn-ghost{border-color:#3182BD;color:#08519C}
+.btn-ghost:hover{background:#9ECAE1}
+.portrait-wrap{position:relative;justify-self:end;padding-top:.6rem}
+.portrait{width:100%;max-width:280px;aspect-ratio:1;object-fit:cover;border-radius:28px;
+  border:3px solid #EFF3FF;box-shadow:0 24px 60px rgba(8,81,156,.22);transform:rotate(-2deg)}
+.portrait-cap{margin:.9rem 0 0;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:#08519C}
+@media (max-width:900px){body{padding-bottom:4.5rem}}
+@media (max-width:900px){
+  .hero{padding-bottom:8rem}
+}
+@media (max-width:860px){
+  .hero{padding-top:5.5rem}
+  .hero-inner{grid-template-columns:1fr;gap:1.6rem}
+  .portrait-wrap{justify-self:start;order:-1}
+  .portrait{max-width:132px;border-radius:20px}
+  .portrait-cap{display:none}
+  .hero h1{font-size:clamp(2.6rem,12vw,4rem)}
+}
+
+/* ---------- marquee ---------- */
+.marquee{position:relative;overflow:hidden;background:#3182BD;color:#EFF3FF;border-top:1px solid #6BAED6;padding:1rem 0}
+.marquee-track{display:flex;gap:2.5rem;width:max-content;animation:slide 26s linear infinite}
+.marquee span{font-family:var(--display);font-weight:800;letter-spacing:-.03em;font-size:clamp(1.6rem,4vw,2.6rem);
+  color:transparent;-webkit-text-stroke:1px rgba(239,243,255,.6);white-space:nowrap}
+.marquee span:nth-child(even){color:#EFF3FF;-webkit-text-stroke:0}
+@keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.marquee-track{animation:none}}
+
+/* ---------- sections ---------- */
+.section{padding:clamp(3.5rem,8vw,7.5rem) 0}
+.sec-head{display:grid;grid-template-columns:8rem 1fr;gap:1.5rem;align-items:start;margin-bottom:clamp(2rem,4vw,3.4rem)}
+.sec-index{font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);padding-top:.6rem}
+.sec-head h2{font-size:clamp(2rem,5vw,3.4rem);margin:0}
+.sec-head p{margin:.9rem 0 0;max-width:52ch;color:var(--muted)}
+@media (max-width:760px){.sec-head{grid-template-columns:1fr;gap:.6rem}.sec-index{padding-top:0}}
+
+/* about */
+.about{background:var(--cream)}
+.about-body{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.5rem,4vw,3rem)}
+.about-body p{margin:0 0 1rem;color:#08519C}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);
+  border-radius:18px;overflow:hidden;margin-top:clamp(2rem,4vw,3rem)}
+.stat{background:var(--cream);padding:1.4rem 1.2rem}
+.stat b{display:block;font-family:var(--display);font-weight:800;font-size:clamp(1.9rem,4vw,2.6rem);letter-spacing:-.04em;line-height:1}
+.stat span{display:block;margin-top:.5rem;font-size:.82rem;letter-spacing:.1em;text-transform:uppercase;color:#08519C}
+@media (max-width:760px){.about-body{grid-template-columns:1fr}.stats{grid-template-columns:1fr}}
+
+/* work */
+.work{background:#C6DBEF;color:#08519C}
+.work .sec-index{color:#08519C}
+.work .sec-head h2{color:#08519C}
+.work .sec-head p{color:#08519C}
+.projects{display:flex;flex-direction:column;border-top:1px solid var(--line-blue)}
+.project{display:grid;grid-template-columns:5.5rem minmax(0,1fr) 19rem;gap:clamp(1rem,3vw,2.4rem);
+  align-items:start;padding:clamp(1.6rem,3vw,2.6rem) 0;border-bottom:1px solid var(--line-blue);
+  text-decoration:none;color:#08519C;transition:background-color .25s ease,padding-left .25s ease}
+.project:hover,.project:focus-visible{background:#9ECAE1;padding-left:.8rem}
+.p-index{font-family:var(--display);font-weight:800;font-size:clamp(1.6rem,3vw,2.2rem);letter-spacing:-.03em;color:#08519C;line-height:1}
+.p-meta{margin:0 0 .5rem;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:#08519C}
+.project h3{margin:0 0 .6rem;font-family:var(--display);font-weight:800;letter-spacing:-.03em;
+  font-size:clamp(1.5rem,3.2vw,2.3rem);line-height:1.02;color:#08519C}
+.project .summary{margin:0 0 1rem;color:#08519C;max-width:48ch}
+.tags{display:flex;flex-wrap:wrap;gap:.4rem;list-style:none;margin:0;padding:0}
+.tags li{font-size:.74rem;letter-spacing:.06em;padding:.3rem .65rem;border-radius:999px;border:1px solid #3182BD;color:#08519C;background:#EFF3FF}
+.card-cta{display:inline-flex;align-items:center;gap:.4rem;margin-top:1rem;font-size:.85rem;font-weight:600;color:#08519C}
+.card-cta svg{width:14px;height:14px}
+.p-thumb{margin:0;border-radius:16px;overflow:hidden;border:1px solid #9ECAE1;
+  background:#EFF3FF;aspect-ratio:16/10}
+.p-thumb img{width:100%;height:100%;object-fit:cover;object-position:top center}
+.p-thumb.empty{display:grid;place-items:center;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:#08519C}
+@media (max-width:900px){
+  .project{grid-template-columns:1fr;gap:.9rem}
+  .p-index{order:-2;font-size:1.1rem}
+  .p-thumb{order:-1;aspect-ratio:16/9}
+}
+
+/* dark band */
+.band{background:#EFF3FF;color:#08519C}
+.band .sec-index{color:#08519C}
+.band .sec-head h2{color:#08519C}
+.band .sec-head p{color:#08519C}
+.rows{display:flex;flex-direction:column;border-top:1px solid #9ECAE1}
+.row{display:grid;grid-template-columns:12rem minmax(0,1fr);gap:clamp(1rem,3vw,2.5rem);
+  padding:1.6rem 0;border-bottom:1px solid #9ECAE1}
+.row .when{font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:#08519C;padding-top:.25rem}
+.row h3{margin:0 0 .2rem;font-family:var(--display);font-weight:800;letter-spacing:-.02em;font-size:1.25rem;color:#08519C}
+.row .where{margin:0 0 .7rem;font-size:.88rem;color:#08519C}
+.row p{margin:0 0 .45rem;color:#08519C;max-width:62ch}
+@media (max-width:760px){.row{grid-template-columns:1fr;gap:.4rem}}
+
+/* skills */
+.skills{background:var(--sand)}
+.skill-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.6rem}
+.skill-card h3{margin:0 0 .7rem;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:#08519C}
+.skill-card ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.4rem}
+.skill-card li{background:var(--cream);border:1px solid var(--line);border-radius:999px;padding:.35rem .7rem;font-size:.85rem}
+
+/* contact */
+.contact{background:var(--cream);padding-bottom:clamp(3rem,6vw,5rem)}
+.contact h2{font-size:clamp(2.2rem,6.5vw,4.6rem);margin:0 0 1.2rem}
+.contact .big-mail{display:inline-block;font-family:var(--display);font-weight:800;letter-spacing:-.03em;
+  font-size:clamp(1.4rem,4.4vw,2.6rem);color:var(--ink);text-decoration:none;border-bottom:3px solid var(--ink);padding-bottom:.1em}
+.contact .big-mail:hover{color:var(--blue2);border-color:var(--blue2)}
+.contact p.lead{max-width:52ch;color:var(--muted);margin:0 0 2rem}
+.contact-links{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:2rem}
+.contact-links a{border:1px solid #9ECAE1;border-radius:999px;padding:.6rem 1rem;text-decoration:none;font-size:.9rem;background:#EFF3FF}
+.contact-links a:hover{border-color:var(--ink)}
+
+/* footer */
+.footer{background:#08519C;color:#EFF3FF;padding:2rem 0}
+.footer-inner{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;align-items:center;font-size:.85rem}
+.footer strong{color:#fff;font-family:var(--display);letter-spacing:-.02em}
+.footer a{color:#fff}
+
+/* ---------- detail views ---------- */
+.detail{display:none;position:fixed;inset:0;z-index:100;overflow-y:auto;background:var(--cream);color:var(--ink)}
+.detail:target{display:block}
+html.modal-open body{overflow:hidden}
+.detail-bar{position:sticky;top:0;z-index:2;background:rgba(239,243,255,.94);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);padding:.9rem 0}
+.detail-bar .wrap{display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.back-link,.close-link{display:inline-flex;align-items:center;gap:.45rem;text-decoration:none;font-size:.9rem;font-weight:600}
+.back-link svg{width:16px;height:16px}
+.close-link{border:1px solid #9ECAE1;border-radius:999px;padding:.4rem .9rem;background:#EFF3FF}
+.detail-inner{width:min(820px,100% - 2.5rem);margin-inline:auto;padding:clamp(2rem,5vw,3.5rem) 0 clamp(3rem,6vw,5rem)}
+.detail .kicker{font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:#08519C;margin:0 0 .9rem}
+.detail h2{font-family:var(--display);font-weight:800;letter-spacing:-.035em;line-height:1;
+  font-size:clamp(2rem,5.5vw,3.4rem);margin:0 0 .8rem}
+.detail-meta{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 1.6rem}
+.detail-meta span{font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:#08519C;
+  border:1px solid var(--line);border-radius:999px;padding:.3rem .7rem}
+.detail-lead{font-size:1.1rem;line-height:1.6;color:#08519C;margin:0 0 2rem}
+.detail h3{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:2.4rem 0 .9rem}
+.detail ul{padding-left:1.1rem;margin:0 0 1rem}
+.detail li{margin-bottom:.45rem}
+.detail figure{margin:1.8rem 0;border:1px solid #9ECAE1;border-radius:16px;overflow:hidden;background:#EFF3FF}
+.detail figure img{width:100%;height:auto}
+.detail figcaption{padding:.8rem 1rem;font-size:.85rem;color:var(--muted);border-top:1px solid var(--line)}
+.repo-line{margin:2rem 0 0}
+.repo-link{display:inline-flex;align-items:center;gap:.4rem;font-weight:600;text-decoration:none;
+  border-bottom:2px solid var(--ink);padding-bottom:.1em}
+.repo-link svg{width:14px;height:14px}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem}
+
+/* motion: hero arrives, sections reveal once, content never stays hidden */
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes drift{from{opacity:0;transform:translateY(24px) scale(.98)}to{opacity:1;transform:none}}
+.hero-inner > *{animation:rise .7s cubic-bezier(.2,.7,.3,1) both}
+.hero-inner > *:nth-child(2){animation-delay:.12s}
+.hero .eyebrow{animation:rise .5s .04s both}
+.hero h1{animation:rise .8s .1s both}
+.hero .lede{animation:rise .7s .2s both}
+.hero .sub{animation:rise .7s .26s both}
+.cta-row{animation:rise .7s .32s both}
+.portrait{animation:drift .9s .18s cubic-bezier(.2,.7,.3,1) both}
+.ramp{height:14px;background:linear-gradient(90deg,#08519C 0%,#3182BD 34%,#6BAED6 62%,#9ECAE1 82%,#C6DBEF 100%)}
+.work{position:relative}
+.work::before{content:"";position:absolute;inset:0 0 auto 0;height:6px;background:linear-gradient(90deg,#08519C,#3182BD 50%,#6BAED6)}
+.work::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:#08519C}
+.js-anim .reveal{opacity:0;transform:translateY(20px);transition:opacity .55s ease,transform .55s cubic-bezier(.2,.7,.3,1)}
+.js-anim .reveal.in{opacity:1;transform:none}
+.p-thumb img{transition:transform .55s cubic-bezier(.2,.7,.3,1)}
+.project:hover .p-thumb img,.project:focus-visible .p-thumb img{transform:scale(1.035)}
+.project:hover .p-index,.project:focus-visible .p-index{color:#08519C}
+.project .card-cta svg{transition:transform .25s ease}
+.project:hover .card-cta svg{transform:translateX(3px)}
+@media (prefers-reduced-motion:reduce){
+  .hero-inner > *,.hero .eyebrow,.hero h1,.hero .lede,.hero .sub,.cta-row,.portrait{animation:none}
+  .js-anim .reveal{opacity:1;transform:none;transition:none}
+  .project:hover .p-thumb img{transform:none}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="Sections">
+  <div class="nav-pill">
+    <a class="nav-brand" href="#top">Sama Hatem</a>
+    <ul class="nav-links">
+      <li><a href="#projects">Work</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a class="nav-cta" href="Sama_Hatem_CV.pdf" download>CV <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </div>
+</nav>
+
+<main id="main">
+
+  <section class="hero" id="top">
+    <div class="wrap hero-inner">
+      <div>
+        <p class="eyebrow">Data analysis · Power BI · Python · SQL</p>
+        <h1 class="display">Sama Hatem<br><em>data, made legible.</em></h1>
+        <p class="lede">Computer Science &amp; Information Technology student at E-JUST, working toward data analysis with Python, SQL and Power BI.</p>
+        <p class="sub">I clean and prepare data, write the SQL behind a question, and build the dashboard that answers it. C++ and Java underneath, so the data work sits on a programming base rather than on spreadsheets alone.</p>
+        <div class="cta-row">
+          <a class="btn btn-white" href="#projects">See the work <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="btn btn-ghost" href="Sama_Hatem_CV.pdf" download>Download CV</a>
+        </div>
+      </div>
+      <div class="portrait-wrap">
+        <img class="portrait" src="sama-hatem.webp" width="640" height="640" alt="Sama Hatem">
+        <p class="portrait-cap">Alexandria, Egypt · open to Summer 2027 internships</p>
+      </div>
+    </div>
+    <div class="marquee" aria-hidden="true"><div class="marquee-track"><span>Sama Hatem</span><span>Sama Hatem</span><span>Sama Hatem</span><span>Sama Hatem</span><span>Sama Hatem</span><span>Sama Hatem</span><span>Sama Hatem</span><span>Sama Hatem</span></div></div>
+    <div class="ramp" aria-hidden="true"></div>
+  </section>
+
+  <section class="section about" id="about">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-index">02 / 06</p>
+        <div>
+          <h2 class="display">An analyst in training, with a developer's habits.</h2>
+          <p>The short version: I like the part of the job where a messy table becomes a question you can answer.</p>
+        </div>
+      </div>
+      <div class="about-body">
+        <div><p>I am an undergraduate in Computer Science and Information Technology at Egypt-Japan University of Science and Technology (E-JUST) in Alexandria, focused on data analysis. I work in Python, SQL, Power BI and Excel, on a C++ and Java base.</p><p>Since July 2026 I have been training as a Junior Data Analyst with the Digital Egypt Pioneers Initiative (DEPI), covering data cleaning, data preparation and KPI analysis, and building dashboards and reports from the results.</p><p>Before that I started with the fundamentals at E-JUST: data structures and algorithms, digital logic, object-oriented programming, and a good deal of coursework built in teams.</p><p>What I care about is the question behind the chart: cleaning the data until it can be trusted, writing the SQL that answers it, then building the one view that makes the answer obvious.</p></div>
+        <div>
+          <p>Right now I am applying for Data Analyst and AI-related internships for Summer 2027. Everything on this page is work I built myself or with a team, with the code and the screenshots to go with it.</p>
+          <div class="stats"><div class="stat"><b>29,863</b><span>employee records analysed in the wellbeing report</span></div><div class="stat"><b>600</b><span>orders behind the sales dashboard</span></div><div class="stat"><b>7</b><span>projects, each with the detail behind it</span></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section work" id="projects">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-index">03 / 06</p>
+        <div>
+          <h2 class="display">Seven things I built, and what each one does.</h2>
+          <p>Coursework, team work and two dashboards from DEPI. Open any project for the detail: what it does, the stack behind it, and what I did on it.</p>
+        </div>
+      </div>
+      <div class="projects">
+      <a class="project reveal" href="#p-gotrip">
+        <span class="p-index">01</span>
+        <span class="p-body">
+          <p class="p-meta">Travel planning web app · Web course project, E-JUST · 2026</p>
+          <h3>GoTrip</h3>
+          <p class="summary">A travel site where you collect destinations, flights and hotels, save the ones you like, and plan a trip with a budget worked out on the server.</p>
+          <ul class="tags"><li>C#</li><li>ASP.NET Core MVC</li><li>Entity Framework Core</li><li>MySQL</li><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+          <span class="card-cta">View project <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </span>
+        <figure class="p-thumb"><img src="gotrip-explore.webp" alt="" loading="lazy" decoding="async"></figure>
+      </a>
+      <a class="project reveal" href="#p-skillmatch">
+        <span class="p-index">02</span>
+        <span class="p-body">
+          <p class="p-meta">Career development platform · Software Engineering team project, E-JUST · 2026</p>
+          <h3>SkillMatch</h3>
+          <p class="summary">A platform that reads a student CV, works out which skills are missing for a target role, matches internships and builds a roadmap to close the gap.</p>
+          <ul class="tags"><li>.NET 8</li><li>ASP.NET Core MVC</li><li>Entity Framework Core</li><li>SQL Server</li><li>HTML</li><li>CSS</li><li>JavaScript</li><li>UML</li></ul>
+          <span class="card-cta">View project <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </span>
+        <figure class="p-thumb"><img src="skillmatch-gap.webp" alt="" loading="lazy" decoding="async"></figure>
+      </a>
+      <a class="project reveal" href="#p-wellbeing-dashboard">
+        <span class="p-index">03</span>
+        <span class="p-body">
+          <p class="p-meta">Power BI report · DEPI · 2026</p>
+          <h3>Wellbeing, Sleep &amp; Burnout Dashboard</h3>
+          <p class="summary">My page of a five-dashboard team report on how social media use affects productivity, sleep and burnout: 29,863 employee records, six questions.</p>
+          <ul class="tags"><li>Power BI</li><li>SQL</li><li>Excel</li><li>Data cleaning</li></ul>
+          <span class="card-cta">View project <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </span>
+        <figure class="p-thumb"><img src="wellbeing-report.webp" alt="" loading="lazy" decoding="async"></figure>
+      </a>
+      <a class="project reveal" href="#p-sales-dashboard">
+        <span class="p-index">04</span>
+        <span class="p-body">
+          <p class="p-meta">Power BI report · DEPI · 2026</p>
+          <h3>Sales &amp; Profit Performance Dashboard</h3>
+          <p class="summary">An interactive report on sales, profit, products, regions and customers, built to answer one question at several levels at once: where the profit actually comes from.</p>
+          <ul class="tags"><li>Power BI</li><li>DAX</li><li>Excel</li><li>Data cleaning</li></ul>
+          <span class="card-cta">View project <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </span>
+        <figure class="p-thumb"><img src="dashboard-sales.webp" alt="" loading="lazy" decoding="async"></figure>
+      </a>
+      <a class="project reveal" href="#p-hotel-server">
+        <span class="p-index">05</span>
+        <span class="p-body">
+          <p class="p-meta">C++ team project, four people · E-JUST · 2025</p>
+          <h3>Hotel Server</h3>
+          <p class="summary">A hotel system in C++ built to practise object-oriented design and data structures: the front desk, concierge and restaurant modelled as queues served by a fixed number of staff, and run as a simulation that reports what happened.</p>
+          <ul class="tags"><li>C++</li><li>Object-oriented design</li><li>Data structures</li></ul>
+          <span class="card-cta">View project <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </span>
+        <figure class="p-thumb"><img src="hotel-server.webp" alt="" loading="lazy" decoding="async"></figure>
+      </a>
+      <a class="project reveal" href="#p-food-ordering">
+        <span class="p-index">06</span>
+        <span class="p-body">
+          <p class="p-meta">Solo Java project · 2025</p>
+          <h3>Food Ordering System</h3>
+          <p class="summary">A food-ordering application in two windows and a server: a customer orders, an admin manages the menu, and the server keeps the sessions apart.</p>
+          <ul class="tags"><li>Java</li><li>Client&ndash;server</li><li>Object-oriented design</li><li>File I/O</li></ul>
+          <span class="card-cta">View project <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </span>
+        <figure class="p-thumb"><img src="food-client.webp" alt="" loading="lazy" decoding="async"></figure>
+      </a>
+      <a class="project reveal" href="#p-tic-tac-toe">
+        <span class="p-index">07</span>
+        <span class="p-body">
+          <p class="p-meta">C++ console game · 2025</p>
+          <h3>Tic-Tac-Toe</h3>
+          <p class="summary">My first C++ project: a two-player tic-tac-toe game for the terminal, with the board redrawn after every move.</p>
+          <ul class="tags"><li>C++</li><li>Console</li></ul>
+          <span class="card-cta">View project <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </span>
+        <figure class="p-thumb"><img src="tic-tac-toe.webp" alt="" loading="lazy" decoding="async"></figure>
+      </a></div>
+      <p style="margin:2rem 0 0;color:rgba(255,255,255,.8)">Smaller exercises and the rest of the code live on <a href="https://github.com/samahatem8888-wq" style="color:#fff">GitHub</a>.</p>
+    </div>
+  </section>
+
+  <section class="section band" id="experience">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-index">04 / 06</p>
+        <div>
+          <h2 class="display">Experience &amp; training.</h2>
+          <p>Where the analysis practice comes from.</p>
+        </div>
+      </div>
+      <div class="rows">
+        <div class="row reveal">
+          <div class="when">07/2026 – 12/2026</div>
+          <div>
+            <h3>Junior Data Analyst Trainee</h3>
+            <p class="where">Digital Egypt Pioneers Initiative (DEPI) · Alexandria, Egypt</p>
+            <p>Building practical data analysis skills in Python, SQL, Excel and Power BI, covering data cleaning, data preparation and KPI analysis.</p><p>Developing dashboards and visualisations to analyse datasets, identify trends and generate insights for reporting.</p>
+          </div>
+        </div>
+        <div class="row reveal">
+          <div class="when">Aug 2026</div>
+          <div>
+            <h3>AI Trainee</h3>
+            <p class="where">IMPACT Summer Training · The British University in Egypt, remote</p>
+            <p>Completed a 12-hour training in the fundamentals and applications of artificial intelligence.</p>
+          </div>
+        </div></div>
+      <div class="sec-head" style="margin-top:clamp(2.5rem,6vw,4.5rem)">
+        <p class="sec-index">Education</p>
+        <div><h2 class="display" style="font-size:clamp(1.6rem,4vw,2.4rem)">Computer Science &amp; Information Technology, E-JUST</h2></div>
+      </div>
+      <div class="rows">
+        <div class="row reveal">
+          <div class="when">09/2025 – 06/2029</div>
+          <div>
+            <h3>BSc Computer Science & Information Technology</h3>
+            <p class="where">Egypt-Japan University of Science and Technology (E-JUST) · Alexandria, Egypt</p>
+            <p>Current coursework, Level 2 (2026–2027): Computer Organization, Software Engineering, Web Development, Probability & Statistics, Ordinary Differential Equations, Waste to Resources & Sustainability, Japanese.</p><p>Prior coursework: Data Structures &amp; Algorithms, Digital Logic Design.</p>
+          </div>
+        </div></div>
+    </div>
+  </section>
+
+  <section class="section skills" id="skills">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-index">05 / 06</p>
+        <div>
+          <h2 class="display">What I work with.</h2>
+          <p>Grouped the way I actually use them: analysis first, then the code and tooling underneath.</p>
+        </div>
+      </div>
+      <div class="skill-grid"><div class="skill-card reveal"><h3>Data analysis</h3><ul><li>SQL</li><li>MySQL</li><li>Microsoft Excel</li><li>Data cleaning</li><li>Data preparation</li><li>KPI analysis</li><li>Statistics</li></ul></div><div class="skill-card reveal"><h3>Visualization & BI</h3><ul><li>Power BI</li><li>Excel dashboards</li><li>Reporting</li><li>KPI cards and slicers</li></ul></div><div class="skill-card reveal"><h3>Programming</h3><ul><li>Python</li><li>C++</li><li>C#</li><li>Java</li><li>Object-oriented programming</li><li>Data structures & algorithms</li></ul></div><div class="skill-card reveal"><h3>Web development</h3><ul><li>HTML</li><li>CSS</li><li>JavaScript</li><li>ASP.NET Core MVC</li><li>Entity Framework Core</li><li>SQL Server</li></ul></div><div class="skill-card reveal"><h3>Tools</h3><ul><li>Git</li><li>GitHub</li><li>Visual Studio Code</li></ul></div></div>
+    </div>
+  </section>
+
+  <section class="section contact" id="contact">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-index">06 / 06</p>
+        <div><h2 class="display">Let's talk about a role.</h2></div>
+      </div>
+      <p class="lead">I am applying for Data Analyst and AI-related internships for Summer 2027. If you have a role, a question about any project here, or feedback on the work, email is the fastest way to reach me.</p>
+      <a class="big-mail" href="mailto:samahatem8888@gmail.com">samahatem8888@gmail.com</a>
+      <div class="contact-links">
+        <a href="https://github.com/samahatem8888-wq">GitHub</a>
+        <a href="https://www.linkedin.com/in/samahatem/">LinkedIn</a>
+        <a href="tel:+201061776637">+20 106 177 6637</a>
+        <a href="Sama_Hatem_CV.pdf" download>Download CV</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <p style="margin:0"><strong>Sama Hatem</strong> · data, made legible.</p>
+    <p style="margin:0">Local time <span id="local-time">Cairo</span></p>
+  </div>
+</footer>
+
+
+  <div class="detail" id="p-gotrip" role="dialog" aria-modal="true" aria-labelledby="h-gotrip">
+    <div class="detail-bar">
+      <div class="wrap">
+        <a href="#projects" class="back-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg> All projects</a>
+        <a href="#projects" class="close-link" aria-label="Close project details">Close</a>
+      </div>
+    </div>
+    <div class="detail-inner">
+      <p class="kicker">Project</p>
+      <h2 id="h-gotrip" tabindex="-1">GoTrip</h2>
+      <p class="detail-meta"><span>Travel planning web app</span><span>Web course project, E-JUST</span><span>2026</span></p>
+      <p class="detail-lead">A travel site that keeps destinations, flights and hotels in one place, and turns them into a trip with a cost attached. The budget is added up on the server, not in the browser, so the number a visitor sees comes from the same data the site is built on.</p>
+        <figure>
+          <img src="gotrip-explore.webp" width="1120" height="880" alt="The GoTrip destinations page: a search box, travel style and budget filters, and a grid of destination cards for Hurgahda, Cairo, Luxor and others, each with an Explore button and a save control." loading="lazy" decoding="async">
+          <figcaption>Browsing destinations: search, filter by travel style and budget, and save a place with the heart.</figcaption>
+        </figure>
+        <figure>
+          <img src="gotrip-flights.webp" width="1120" height="880" alt="The GoTrip sample flights page for Hurgahda, sorted by lowest price: EgyptAir at 07:30 for $90, Air Cairo at 12:15 for $115 and Nile Air for $145, each with a Plan this trip button and a demo data notice." loading="lazy" decoding="async">
+          <figcaption>Sample flights to Hurgahda, cheapest first, with times, duration and price per traveller. The page labels them as demo data rather than live fares.</figcaption>
+        </figure>
+        <figure>
+          <img src="gotrip-plan.webp" width="1120" height="880" alt="A saved GoTrip itinerary for Hurgahda, four days with activities listed by day, the flight and hotel shown in a trip overview panel, and an estimated total of $520." loading="lazy" decoding="async">
+          <figcaption>A saved four-day Hurgahda itinerary: the flight and hotel chosen, the days filled in, and the $520 estimated total in the corner.</figcaption>
+        </figure>
+      <h3>What it does</h3>
+      <ul><li>Destinations, flights and hotels, each with its own browsing page.</li><li>User accounts and sessions, so a trip and its favourites belong to a person rather than to a browser tab.</li><li>A trip planner that totals the flights and hotels on a trip in the controller and returns the budget to the page.</li></ul>
+      <h3>Stack</h3>
+      <ul class="tags"><li>C#</li><li>ASP.NET Core MVC</li><li>Entity Framework Core</li><li>MySQL</li><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+      <h3>What I did</h3>
+      <ul><li>Built the app on ASP.NET Core MVC, with the data model in Entity Framework Core over MySQL.</li><li>Wrote the controllers and views, including the server-side budget calculation the planner runs on.</li><li>Wrote the project documentation and the diagrams that go with it.</li></ul>
+    </div>
+  </div>
+
+  <div class="detail" id="p-skillmatch" role="dialog" aria-modal="true" aria-labelledby="h-skillmatch">
+    <div class="detail-bar">
+      <div class="wrap">
+        <a href="#projects" class="back-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg> All projects</a>
+        <a href="#projects" class="close-link" aria-label="Close project details">Close</a>
+      </div>
+    </div>
+    <div class="detail-inner">
+      <p class="kicker">Project</p>
+      <h2 id="h-skillmatch" tabindex="-1">SkillMatch</h2>
+      <p class="detail-meta"><span>Career development platform</span><span>Software Engineering team project, E-JUST</span><span>2026</span></p>
+      <p class="detail-lead">A career development platform for university students. It parses a CV, compares the skills on it against the ones a target role asks for, matches the student to internships, and builds a learning roadmap from the gap.</p>
+        <figure>
+          <img src="skillmatch-landing.webp" width="1280" height="691" alt="The SkillMatch landing page in a browser: the heading See your skills, the gaps, and a clear next step, a Create a student account button, and three cards for CV and skills, skill gap, and internships and roadmap." loading="lazy" decoding="async">
+          <figcaption>The landing page of the running app: what the platform does, and the two ways in.</figcaption>
+        </figure>
+        <figure>
+          <img src="skillmatch-signup.webp" width="1280" height="691" alt="The Create a student account page in the SkillMatch app, with fields for full name, email, password and confirm password, and a Register button." loading="lazy" decoding="async">
+          <figcaption>Creating a student account. Admin accounts are made from the admin side, not from this page.</figcaption>
+        </figure>
+        <figure>
+          <img src="skillmatch-mycvs.webp" width="1280" height="691" alt="The My CVs page of the SkillMatch app while logged in: an upload form, and a table listing Sama Hatem CV.pdf uploaded 23 Dec 2026 as the current CV, with seven saved skills below." loading="lazy" decoding="async">
+          <figcaption>The My CVs page while logged in: the uploaded CV marked current, and the seven skills saved from it.</figcaption>
+        </figure>
+        <figure>
+          <img src="skillmatch-myskills.webp" width="1280" height="691" alt="The My saved skills page of the SkillMatch app: a table of skills with a proficiency dropdown and Update and Remove buttons for each, showing Android, Data Analysis, Excel, Java, Power BI and Python at Intermediate." loading="lazy" decoding="async">
+          <figcaption>The skills pulled from the CV, each with a proficiency level the student can change.</figcaption>
+        </figure>
+        <figure>
+          <img src="skillmatch-gap.webp" width="1280" height="691" alt="The skill gap analysis page for Backend Developer in SkillMatch, with Required, Matched and Missing columns: SQL matched, ASP.NET, C#, Communication and Git missing." loading="lazy" decoding="async">
+          <figcaption>The gap analysis for Backend Developer: what the role requires, what the CV already covers, and what is missing.</figcaption>
+        </figure>
+        <figure>
+          <img src="skillmatch-internships.webp" width="1280" height="691" alt="The internship recommendations page in SkillMatch listing a Data Intern role at Cairo Insights and a Backend Intern role at Delta Soft, each with a deadline, matching skills and required skills." loading="lazy" decoding="async">
+          <figcaption>Internships that share at least one skill with the saved profile, with the deadline and the overlap spelled out.</figcaption>
+        </figure>
+        <figure>
+          <img src="skillmatch-roadmap.webp" width="1280" height="691" alt="A saved Cybersecurity Analyst roadmap in SkillMatch: four numbered steps, Learn Communication, Learn Cybersecurity, Learn Linux and Learn Networking, each with a short explanation." loading="lazy" decoding="async">
+          <figcaption>The roadmap: the missing skills turned into ordered steps.</figcaption>
+        </figure>
+      <h3>What it does</h3>
+      <ul><li>Six modules: account management, CV management and parsing, skill gap analysis, internship matching, learning roadmap, and admin management.</li><li>Students add a CV and a target career path; the system reports what is missing and what to learn next.</li><li>An admin side for managing internships, skills and career paths.</li></ul>
+      <h3>Stack</h3>
+      <ul class="tags"><li>.NET 8</li><li>ASP.NET Core MVC</li><li>Entity Framework Core</li><li>SQL Server</li><li>HTML</li><li>CSS</li><li>JavaScript</li><li>UML</li></ul>
+      <h3>What I did</h3>
+      <ul><li>Wrote the SRS, then the DFD, class diagram and architecture the design is built from.</li><li>Kept the model to the entities the SRS allows, so the diagrams and the code describe the same system rather than two versions of it.</li><li>Built the application in ASP.NET Core MVC on .NET 8, with Entity Framework Core and SQL Server behind it.</li></ul>
+    </div>
+  </div>
+
+  <div class="detail" id="p-wellbeing-dashboard" role="dialog" aria-modal="true" aria-labelledby="h-wellbeing-dashboard">
+    <div class="detail-bar">
+      <div class="wrap">
+        <a href="#projects" class="back-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg> All projects</a>
+        <a href="#projects" class="close-link" aria-label="Close project details">Close</a>
+      </div>
+    </div>
+    <div class="detail-inner">
+      <p class="kicker">Project</p>
+      <h2 id="h-wellbeing-dashboard" tabindex="-1">Wellbeing, Sleep &amp; Burnout Dashboard</h2>
+      <p class="detail-meta"><span>Power BI report</span><span>DEPI</span><span>2026</span></p>
+      <p class="detail-lead">My page of a five-dashboard team report on how social media use affects productivity, sleep and burnout. The dataset holds 29,863 employee records, and the page answers six questions about sleep, stress and satisfaction.</p>
+        <figure>
+          <img src="wellbeing-report.webp" width="1060" height="700" alt="The Wellbeing, Sleep and Burnout page of the team Power BI report: four KPI cards reading 7.33 average hours of sleep, 3.43 average stress level, 2.60 average burnout days and 7.71 job satisfaction, above six charts on burnout by job type, sleep by age group, sleep and stress by job type, satisfaction by burnout group, productivity by gender and burnout group, and highest wellbeing risk by age. The report navigation bar sits along the bottom and the MONTIG logo top right." loading="lazy" decoding="async">
+          <figcaption>My page inside the team&rsquo;s DEPI Power BI report, as it appears in the final presentation: the KPI cards for sleep, stress, burnout days and satisfaction, and the charts on burnout across job types, sleep by age group, and satisfaction by burnout group.</figcaption>
+        </figure>
+      <h3>What it does</h3>
+      <ul><li>Burnout level by job type, and sleep by age group.</li><li>Sleep and stress set against daily coffee consumption.</li><li>Satisfaction by burnout level, and the age and job segment most at risk.</li></ul>
+      <h3>Stack</h3>
+      <ul class="tags"><li>Power BI</li><li>SQL</li><li>Excel</li><li>Data cleaning</li></ul>
+      <h3>What I did</h3>
+      <ul><li>Wrote the SQL behind the six questions on the page.</li><li>Built the visuals: the KPI cards, the age-group comparison and the burnout breakdown.</li><li>Wrote the page&rsquo;s script and its answers for the project discussion.</li></ul>
+    </div>
+  </div>
+
+  <div class="detail" id="p-sales-dashboard" role="dialog" aria-modal="true" aria-labelledby="h-sales-dashboard">
+    <div class="detail-bar">
+      <div class="wrap">
+        <a href="#projects" class="back-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg> All projects</a>
+        <a href="#projects" class="close-link" aria-label="Close project details">Close</a>
+      </div>
+    </div>
+    <div class="detail-inner">
+      <p class="kicker">Project</p>
+      <h2 id="h-sales-dashboard" tabindex="-1">Sales &amp; Profit Performance Dashboard</h2>
+      <p class="detail-meta"><span>Power BI report</span><span>DEPI</span><span>2026</span></p>
+      <p class="detail-lead">An interactive report on sales, profitability, products, regions and customers. The point of the page is to read net profit against total sales at several levels at once, and to see which slice of the business is carrying the rest.</p>
+        <figure>
+          <img src="dashboard-sales.webp" width="1195" height="560" alt="The Sales and Profit Performance Dashboard with no filter applied: four KPI cards, sales by month, sales by product category, sales by region, net profit against total sales, top ten sub-categories, net profit by category, sales by payment method, and a slicer panel on the right." loading="lazy" decoding="async">
+          <figcaption>The full page: $241.63K in sales and $66.03K net profit across 162 orders, with the slicer panel on the right.</figcaption>
+        </figure>
+        <figure>
+          <img src="sales-dashboard-consumer.webp" width="1171" height="577" alt="The same dashboard filtered to the Consumer client segment, showing $106.83K in sales across 48 orders and the visuals redrawn for that segment." loading="lazy" decoding="async">
+          <figcaption>The same page with the client segment slicer set to Consumer: 48 orders, $106.83K in sales. The cards and every visual move together.</figcaption>
+        </figure>
+      <h3>What it does</h3>
+      <ul><li>Four KPI cards: total sales, net profit, total orders and average order value.</li><li>Sales by month, sales by product category, the ten best sub-categories, and net profit by category.</li><li>Sales by region and by payment method, with net profit set against total sales.</li><li>Slicers on date hierarchy, product category, region and client segment that filter every visual on the page together.</li></ul>
+      <h3>Stack</h3>
+      <ul class="tags"><li>Power BI</li><li>DAX</li><li>Excel</li><li>Data cleaning</li></ul>
+      <h3>What I did</h3>
+      <ul><li>Cleaned and shaped the source data before loading it.</li><li>Built the data model, the measures behind the KPI cards and the page layout.</li><li>Checked the numbers each visual shows against the rows underneath before publishing it.</li></ul>
+        <p class="repo-line"><a class="repo-link" href="https://github.com/samahatem8888-wq/power-bi-dashboard">Case study and report on GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
+    </div>
+  </div>
+
+  <div class="detail" id="p-hotel-server" role="dialog" aria-modal="true" aria-labelledby="h-hotel-server">
+    <div class="detail-bar">
+      <div class="wrap">
+        <a href="#projects" class="back-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg> All projects</a>
+        <a href="#projects" class="close-link" aria-label="Close project details">Close</a>
+      </div>
+    </div>
+    <div class="detail-inner">
+      <p class="kicker">Project</p>
+      <h2 id="h-hotel-server" tabindex="-1">Hotel Server</h2>
+      <p class="detail-meta"><span>C++ team project, four people</span><span>E-JUST</span><span>2025</span></p>
+      <p class="detail-lead">A hotel server system in C++, built as a team of four to practise object-oriented design and data structures. The program runs the hotel&rsquo;s departments as queues with servers, then reports customers served, customers abandoned, satisfaction and how busy each server was.</p>
+        <figure>
+          <img src="hotel-server.webp" width="760" height="764" alt="Terminal output of the hotel simulation: a report over 100 ticks with 50-guest capacity, then Front Desk, Concierge and Restaurant sections listing customers served, abandoned, average satisfaction and each server utilisation, ending with 70 served and 0 abandoned." loading="lazy" decoding="async">
+          <figcaption>The simulation&rsquo;s own output: 100 ticks, three departments each with their own servers, and the totals at the end.</figcaption>
+        </figure>
+      <h3>What it does</h3>
+      <ul><li>An object-oriented model of the hotel&rsquo;s departments, with the data structures chosen for the operations the simulation actually runs.</li><li>Modular, reusable components rather than one long program.</li><li>A share of the overall system architecture, agreed with the rest of the team.</li></ul>
+      <h3>Stack</h3>
+      <ul class="tags"><li>C++</li><li>Object-oriented design</li><li>Data structures</li></ul>
+      <h3>What I did</h3>
+      <ul><li>Built my share of the system&rsquo;s components to the interfaces the team agreed on.</li><li>Took part in the architecture decisions, and delivered my part on the team&rsquo;s schedule.</li></ul>
+    </div>
+  </div>
+
+  <div class="detail" id="p-food-ordering" role="dialog" aria-modal="true" aria-labelledby="h-food-ordering">
+    <div class="detail-bar">
+      <div class="wrap">
+        <a href="#projects" class="back-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg> All projects</a>
+        <a href="#projects" class="close-link" aria-label="Close project details">Close</a>
+      </div>
+    </div>
+    <div class="detail-inner">
+      <p class="kicker">Project</p>
+      <h2 id="h-food-ordering" tabindex="-1">Food Ordering System</h2>
+      <p class="detail-meta"><span>Solo Java project</span><span>2025</span></p>
+      <p class="detail-lead">A food-ordering application in Java, written on my own: a customer window, an admin window, and a server that sits between them and keeps client sessions apart.</p>
+        <figure>
+          <img src="food-client.webp" width="700" height="520" alt="The Food Ordering customer window: a menu list with Koshari at $45, Hawawshi at $35, Molokhia at $60 and Mango juice at $30, a cart holding three confirmed orders, a total of $140.00, and buttons for Load Menu, Add to Cart, Remove Item, Clear Cart and Checkout." loading="lazy" decoding="async">
+          <figcaption>The customer window: the menu the server holds, items added to the cart, and the running total. Each order is sent to the server rather than kept in the window.</figcaption>
+        </figure>
+        <figure>
+          <img src="food-admin.webp" width="500" height="400" alt="The Food Ordering admin window: a list of dishes and drinks with prices and an Available flag, and buttons for Add Food, Add Drink, Toggle Availability and Remove." loading="lazy" decoding="async">
+          <figcaption>The admin window: adding a dish or a drink with its price, switching an item off when it runs out, and removing it. Both windows talk to the same server.</figcaption>
+        </figure>
+      <h3>What it does</h3>
+      <ul><li>A client window where a customer builds an order from the menu.</li><li>An admin window for the menu and the incoming orders.</li><li>A server that handles client sessions.</li><li>Menu items and drinks modelled as their own classes, with orders and stored data handled through a file manager.</li></ul>
+      <h3>Stack</h3>
+      <ul class="tags"><li>Java</li><li>Client&ndash;server</li><li>Object-oriented design</li><li>File I/O</li></ul>
+      <h3>What I did</h3>
+      <ul><li>Designed the class structure, then wrote the client, the admin window and the server.</li><li>Kept the stored data in files through a manager class, so the application could run without a database.</li></ul>
+    </div>
+  </div>
+
+  <div class="detail" id="p-tic-tac-toe" role="dialog" aria-modal="true" aria-labelledby="h-tic-tac-toe">
+    <div class="detail-bar">
+      <div class="wrap">
+        <a href="#projects" class="back-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg> All projects</a>
+        <a href="#projects" class="close-link" aria-label="Close project details">Close</a>
+      </div>
+    </div>
+    <div class="detail-inner">
+      <p class="kicker">Project</p>
+      <h2 id="h-tic-tac-toe" tabindex="-1">Tic-Tac-Toe</h2>
+      <p class="detail-meta"><span>C++ console game</span><span>2025</span></p>
+      <p class="detail-lead">My first C++ project: a two-player tic-tac-toe game that runs in the terminal. The board is redrawn after every move, taken squares show the player who took them, and free squares keep their number so the next player knows what to type.</p>
+        <figure>
+          <img src="tic-tac-toe.webp" width="800" height="1004" alt="A terminal running the compiled Tic-Tac-Toe program: the board drawn after each move, ending with X winning on the diagonal." loading="lazy" decoding="async">
+          <figcaption>The compiled program, run from the repository source: a full game, ending with X winning on the diagonal.</figcaption>
+        </figure>
+      <h3>What it does</h3>
+      <ul><li>Turn handling that alternates between the two players.</li><li>Win detection across every row, column and both diagonals.</li><li>A board redrawn after each move, with invalid and already-taken positions rejected.</li></ul>
+      <h3>Stack</h3>
+      <ul class="tags"><li>C++</li><li>Console</li></ul>
+      <h3>What I did</h3>
+      <ul><li>Wrote it as my first C++ program, and kept it in a public repository as the starting point of everything after it.</li></ul>
+        <p class="repo-line"><a class="repo-link" href="https://github.com/samahatem8888-wq/xo-game">Source on GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
+    </div>
+  </div>
+
+
+
+<script>
+(function () {
+  var root = document.documentElement;
+  var main = document.getElementById('main');
+  var openId = null;
+
+  function currentDetail() {
+    var id = location.hash.replace('#', '');
+    if (!id) return null;
+    var el = document.getElementById(id);
+    return el && el.classList.contains('detail') ? el : null;
+  }
+
+  function sync() {
+    var el = currentDetail();
+    if (el) {
+      root.classList.add('modal-open');
+      if (main) main.setAttribute('aria-hidden', 'true');
+      el.scrollTop = 0;
+      var h = el.querySelector('h2');
+      if (h && openId !== el.id) { h.focus({ preventScroll: true }); }
+      openId = el.id;
+    } else {
+      root.classList.remove('modal-open');
+      if (main) main.removeAttribute('aria-hidden');
+      openId = null;
+    }
+  }
+
+  window.addEventListener('hashchange', sync);
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && currentDetail()) {
+      e.preventDefault();
+      location.hash = '#projects';
+    }
+  });
+
+  // Return focus to the card that opened the detail when it closes.
+  var returnTo = null;
+  document.querySelectorAll('.project').forEach(function (a) {
+    a.addEventListener('click', function () { returnTo = a; });
+  });
+  window.addEventListener('hashchange', function () {
+    if (!currentDetail() && returnTo) {
+      returnTo.focus({ preventScroll: true });
+      returnTo = null;
+    }
+  });
+
+  sync();
+})();
+</script>
+
+
+<script>
+document.documentElement.classList.add('js');document.documentElement.classList.add('js-anim');
+(function(){
+  var els=document.querySelectorAll('.reveal');
+  function showAll(){els.forEach(function(e){e.classList.add('in')});}
+  if(!('IntersectionObserver' in window)){showAll();}
+  else{
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});
+    },{rootMargin:'0px 0px -8% 0px',threshold:.08});
+    els.forEach(function(e){io.observe(e)});
+    // belt and braces: a scroll sweep and a timer, so nothing can stay hidden
+    function sweep(){
+      for(var i=0;i<els.length;i++){
+        var r=els[i].getBoundingClientRect();
+        if(r.top < window.innerHeight*0.96 && r.bottom > 0) els[i].classList.add('in');
+      }
+    }
+    window.addEventListener('scroll',sweep,{passive:true});
+    window.addEventListener('resize',sweep);
+    setTimeout(sweep,200);
+    setTimeout(function(){ if(!document.querySelector('.reveal.in')) showAll(); },1500);
+  }
+  var t=document.getElementById('local-time');
+  function tick(){
+    if(!t)return;
+    try{
+      t.textContent=new Intl.DateTimeFormat('en-GB',{timeZone:'Africa/Cairo',hour:'2-digit',minute:'2-digit'}).format(new Date())+' Cairo';
+    }catch(e){}
+  }
+  tick();setInterval(tick,60000);
+})();
+</script>
+
+</body>
+</html>
