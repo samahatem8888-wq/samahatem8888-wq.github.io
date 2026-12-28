@@ -86,8 +86,10 @@ a{color:inherit}
 }
 
 /* ---------- marquee ---------- */
-.marquee{position:relative;overflow:hidden;background:#3182BD;color:#EFF3FF;border-top:1px solid #6BAED6;padding:1rem 0}
+.marquee{position:relative;overflow:hidden;background:#3182BD;color:#EFF3FF;border-top:1px solid #6BAED6;padding:1rem 0;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 10% 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10% 90%,transparent)}
 .marquee-track{display:flex;gap:2.5rem;width:max-content;animation:slide 26s linear infinite}
+.marquee:hover .marquee-track{animation-play-state:paused}
 .marquee span{font-family:var(--display);font-weight:800;letter-spacing:-.03em;font-size:clamp(1.6rem,4vw,2.6rem);
   color:transparent;-webkit-text-stroke:1px rgba(239,243,255,.6);white-space:nowrap}
 .marquee span:nth-child(even){color:#EFF3FF;-webkit-text-stroke:0}
@@ -210,32 +212,45 @@ html.modal-open body{overflow:hidden}
 .repo-link svg{width:14px;height:14px}
 .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem}
 
-/* motion: hero arrives, sections reveal once, content never stays hidden */
-@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
-@keyframes drift{from{opacity:0;transform:translateY(24px) scale(.98)}to{opacity:1;transform:none}}
-.hero-inner > *{animation:rise .7s cubic-bezier(.2,.7,.3,1) both}
-.hero-inner > *:nth-child(2){animation-delay:.12s}
-.hero .eyebrow{animation:rise .5s .04s both}
-.hero h1{animation:rise .8s .1s both}
-.hero .lede{animation:rise .7s .2s both}
-.hero .sub{animation:rise .7s .26s both}
-.cta-row{animation:rise .7s .32s both}
-.portrait{animation:drift .9s .18s cubic-bezier(.2,.7,.3,1) both}
+/* motion: matched to the reference's timing */
+:root{--ease-out:cubic-bezier(.22,1,.36,1);--spring:cubic-bezier(.34,1.56,.64,1);--dur:.9s}
+@keyframes rise-in{from{transform:translateY(22px)}}
+@keyframes word-up{from{transform:translateY(110%) rotate(4deg)}}
+@keyframes me-rise{from{transform:translateY(14%) scale(1.03)}}
+.hero .eyebrow{animation:rise-in var(--dur) var(--ease-out) both;animation-delay:calc(var(--i,0)*70ms)}
+.hero h1{animation:rise-in var(--dur) var(--ease-out) both;animation-delay:70ms}
+.hero .lede{animation:rise-in var(--dur) var(--ease-out) both;animation-delay:140ms}
+.hero .sub{animation:rise-in var(--dur) var(--ease-out) both;animation-delay:210ms}
+.cta-row{animation:rise-in var(--dur) var(--ease-out) both;animation-delay:280ms}
+.portrait{animation:me-rise 1.4s var(--ease-out) both}
+/* masked word reveal on the headline, word by word, 45ms apart */
+.split .w{display:block;overflow:clip;overflow-clip-margin:.12em;padding-bottom:.08em;margin-bottom:-.08em}
+.split .w>span{display:inline-block;transform-origin:0 100%;animation:word-up var(--dur) var(--ease-out) both;
+  animation-delay:calc(140ms + var(--wi,0)*90ms)}
 .ramp{height:14px;background:linear-gradient(90deg,#08519C 0%,#3182BD 34%,#6BAED6 62%,#9ECAE1 82%,#C6DBEF 100%)}
 .work{position:relative}
 .work::before{content:"";position:absolute;inset:0 0 auto 0;height:6px;background:linear-gradient(90deg,#08519C,#3182BD 50%,#6BAED6)}
 .work::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:#08519C}
-.js-anim .reveal{opacity:0;transform:translateY(20px);transition:opacity .55s ease,transform .55s cubic-bezier(.2,.7,.3,1)}
+/* scroll reveals: rows slide in from the left, cards lift, once, and never stay hidden */
+.js-anim .reveal{opacity:0;transform:translateY(22px);
+  transition:opacity .7s var(--ease-out),transform var(--dur) var(--ease-out)}
 .js-anim .reveal.in{opacity:1;transform:none}
-.p-thumb img{transition:transform .55s cubic-bezier(.2,.7,.3,1)}
-.project:hover .p-thumb img,.project:focus-visible .p-thumb img{transform:scale(1.035)}
+.js-anim .project.reveal{transform:translateX(-24px);transition:opacity .7s var(--ease-out),transform var(--dur) var(--ease-out)}
+.js-anim .project.reveal.in{transform:none}
+/* hover: springy, like the reference's cards */
+.p-thumb img{transition:transform .5s var(--spring)}
+.project:hover .p-thumb img,.project:focus-visible .p-thumb img{transform:scale(1.04)}
 .project:hover .p-index,.project:focus-visible .p-index{color:#08519C}
-.project .card-cta svg{transition:transform .25s ease}
+.project .card-cta svg{transition:transform .32s var(--ease-out)}
 .project:hover .card-cta svg{transform:translateX(3px)}
+.project{transition:background-color .32s ease,padding-left .5s var(--spring)}
+/* magnetic buttons */
+.mag{transition:translate .5s var(--spring)}
 @media (prefers-reduced-motion:reduce){
-  .hero-inner > *,.hero .eyebrow,.hero h1,.hero .lede,.hero .sub,.cta-row,.portrait{animation:none}
-  .js-anim .reveal{opacity:1;transform:none;transition:none}
+  .hero .eyebrow,.hero h1,.hero .lede,.hero .sub,.cta-row,.portrait,.split .w>span{animation:none}
+  .js-anim .reveal,.js-anim .project.reveal{opacity:1;transform:none;transition:none}
   .project:hover .p-thumb img{transform:none}
+  .mag{transition:none;translate:none}
 }
 </style>
 </head>
@@ -261,7 +276,7 @@ html.modal-open body{overflow:hidden}
     <div class="wrap hero-inner">
       <div>
         <p class="eyebrow">Data analysis · Power BI · Python · SQL</p>
-        <h1 class="display">Sama Hatem<br><em>data, made legible.</em></h1>
+        <h1 class="display split"><span class="w" style="--wi:0"><span>Sama Hatem</span></span><span class="w" style="--wi:1"><span><em>data, made legible.</em></span></span></h1>
         <p class="lede">Computer Science &amp; Information Technology student at E-JUST, working toward data analysis with Python, SQL and Power BI.</p>
         <p class="sub">I clean and prepare data, write the SQL behind a question, and build the dashboard that answers it. C++ and Java underneath, so the data work sits on a programming base rather than on spreadsheets alone.</p>
         <div class="cta-row">
@@ -775,6 +790,17 @@ document.documentElement.classList.add('js');document.documentElement.classList.
     else if(y<lastY-10 || y<140){nav.classList.remove('nav-hidden');}
     lastY=y;
   },{passive:true});
+  // magnetic buttons, reference behaviour: offset from centre * 0.28, fine pointers only
+  if(window.matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion: no-preference)').matches){
+    document.querySelectorAll('.btn,.nav a').forEach(function(el){
+      el.classList.add('mag');
+      el.addEventListener('pointermove',function(e){
+        var r=el.getBoundingClientRect();
+        el.style.translate=((e.clientX-r.left-r.width/2)*0.28)+'px '+((e.clientY-r.top-r.height/2)*0.28)+'px';
+      });
+      el.addEventListener('pointerleave',function(){el.style.translate='';});
+    });
+  }
   var t=document.getElementById('local-time');
   function tick(){
     if(!t)return;
