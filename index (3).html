@@ -307,6 +307,86 @@ html{scroll-behavior:smooth}
   section{padding:1rem 0;break-inside:avoid}
   a{color:#000;text-decoration:underline}
 }
+
+/* ---------- project cards (whole card is the link) ---------- */
+.project{text-decoration:none;color:inherit;position:relative}
+.project .meta{gap:.3rem .8rem}
+.project .meta span + span::before{content:"·";margin-right:.8rem;opacity:.45}
+.project .summary{font-size:.9375rem;color:var(--muted);margin:0;line-height:1.55}
+.project .card-cta{
+  margin-top:auto;padding-top:.5rem;font-size:.875rem;font-weight:600;color:var(--accent);
+  display:inline-flex;align-items:center;gap:.4rem;
+}
+.project .card-cta svg{width:14px;height:14px;transition:transform .15s ease}
+.project:hover .card-cta svg,.project:focus-visible .card-cta svg{transform:translateX(3px)}
+
+/* ---------- project detail view ---------- */
+html.modal-open,html.modal-open body{overflow:hidden}
+.detail{
+  display:none;position:fixed;inset:0;z-index:200;
+  overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;
+  background:var(--bg);
+}
+.detail:target{display:block}
+.detail-bar{
+  position:sticky;top:0;z-index:3;
+  background:var(--bg);
+  background:color-mix(in srgb, var(--bg) 90%, transparent);
+  -webkit-backdrop-filter:saturate(140%) blur(12px);
+  backdrop-filter:saturate(140%) blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.detail-bar .wrap{width:min(720px, 100% - 2.5rem);display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:58px}
+.detail-bar a{
+  font-size:.9375rem;font-weight:600;text-decoration:none;color:var(--text);
+  display:inline-flex;align-items:center;gap:.45rem;padding:.35rem .1rem;border-radius:8px;
+}
+.detail-bar a:hover{color:var(--accent)}
+.detail-bar a svg{width:16px;height:16px}
+.detail-bar .close-link{color:var(--muted);font-weight:550}
+.detail-inner{width:min(720px, 100% - 2.5rem);margin:0 auto;padding:clamp(1.75rem,4vw,3rem) 0 4.5rem}
+.detail-inner .kicker{margin-bottom:.9rem}
+.detail-inner h2{font-size:clamp(1.85rem,4.4vw,2.5rem);letter-spacing:-0.03em;margin:0 0 .55rem}
+.detail-inner h2:focus{outline:none}
+.detail-meta{
+  font-size:.8125rem;color:var(--muted);margin:0 0 1.5rem;
+  display:flex;flex-wrap:wrap;gap:.45rem;align-items:center;
+}
+.detail-meta{gap:.3rem .8rem}
+.detail-meta span + span::before{content:"·";margin-right:.8rem;opacity:.45}
+.detail-lead{font-size:clamp(1.0625rem,1.7vw,1.1875rem);line-height:1.6;margin:0 0 2rem;color:var(--text)}
+.detail h3{
+  font-size:.75rem;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);
+  font-weight:650;margin:2.1rem 0 .9rem;display:flex;align-items:center;gap:.6rem;
+}
+.detail h3::before{content:"";width:18px;height:1px;background:var(--accent);display:inline-block}
+.detail ul{display:grid;gap:.55rem}
+.detail ul li{font-size:1rem;line-height:1.6;padding-left:1.1rem;position:relative}
+.detail ul li::before{content:"";position:absolute;left:0;top:.66em;width:5px;height:5px;border-radius:1px;background:var(--accent);opacity:.85}
+.detail ul.tags{display:flex;flex-wrap:wrap;gap:.4rem}
+.detail ul.tags li{
+  font-family:var(--mono);font-size:.75rem;color:var(--muted);padding:.25rem .6rem;line-height:1.5;
+  border:1px solid var(--line);background:var(--surface-2);border-radius:6px;
+}
+.detail ul.tags li::before{display:none}
+.detail figure{margin:0 0 2rem}
+.detail figure img{
+  width:100%;height:auto;display:block;border:1px solid var(--line);
+  border-radius:12px;background:var(--surface-2);
+}
+.detail figcaption{font-size:.8125rem;color:var(--muted);margin-top:.7rem;line-height:1.55}
+.repo-line{margin:2.2rem 0 0}
+.repo-link{
+  font-size:.9375rem;font-weight:600;text-decoration:none;
+  display:inline-flex;align-items:center;gap:.4rem;
+}
+.repo-link svg{width:14px;height:14px}
+@media (max-width:420px){
+  .detail-inner{width:min(720px, 100% - 1.75rem)}
+}
+@media print{
+  .detail{display:none !important}
+}
 </style>
 <script type="application/ld+json">
 {
@@ -482,102 +562,65 @@ html{scroll-behavior:smooth}
       <div class="section-head">
         <p class="kicker">Projects</p>
         <h2>Seven things I built, and what each one does</h2>
-        <p>Coursework, team work and two dashboards from DEPI. Where a repository is public, the title links to it.</p>
+        <p>Coursework, team work and two dashboards from DEPI. Open any project for the detail: what it does, the stack behind it, and what I did on it.</p>
       </div>
       <div class="projects">
 
-        <article class="project">
+        <a class="project" href="#p-gotrip">
           <h3>GoTrip</h3>
-          <p class="meta">Travel planning web app <span class="sep">·</span> Web course project, E-JUST <span class="sep">·</span> 2026</p>
-          <ul>
-            <li>Travel-planning app with destinations, flights, hotels, favourites and user accounts.</li>
-            <li>A trip planner that calculates the trip budget server-side.</li>
-            <li>ASP.NET Core MVC (C#) with Entity Framework Core and MySQL behind an HTML, CSS and JavaScript front end.</li>
-          </ul>
-          <ul class="tags">
-            <li>C#</li><li>ASP.NET Core MVC</li><li>EF Core</li><li>MySQL</li><li>JavaScript</li>
-          </ul>
-        </article>
+          <p class="meta"><span>Travel planning web app</span><span>Web course project, E-JUST</span><span>2026</span></p>
+          <p class="summary">A travel site where you collect destinations, flights and hotels, save the ones you like, and plan a trip with a budget worked out on the server.</p>
+          <ul class="tags"><li>C#</li><li>ASP.NET Core MVC</li><li>Entity Framework Core</li><li>MySQL</li><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+          <span class="card-cta">View project <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
 
-        <article class="project">
+        <a class="project" href="#p-skillmatch">
           <h3>SkillMatch</h3>
-          <p class="meta">Career development platform <span class="sep">·</span> Software Engineering team project, E-JUST <span class="sep">·</span> 2026</p>
-          <ul>
-            <li>Platform for university students: CV parsing, skill gap analysis, internship matching, learning roadmaps and admin management.</li>
-            <li>Built the SRS, the DFD and the class diagrams that fix the design, then the app in ASP.NET Core MVC (.NET 8).</li>
-            <li>Entity Framework Core and SQL Server for the data layer, HTML, CSS and JavaScript for the front end.</li>
-          </ul>
-          <ul class="tags">
-            <li>.NET 8</li><li>EF Core</li><li>SQL Server</li><li>SRS</li><li>UML</li>
-          </ul>
-        </article>
+          <p class="meta"><span>Career development platform</span><span>Software Engineering team project, E-JUST</span><span>2026</span></p>
+          <p class="summary">A platform that reads a student CV, works out which skills are missing for a target role, matches internships and builds a roadmap to close the gap.</p>
+          <ul class="tags"><li>.NET 8</li><li>ASP.NET Core MVC</li><li>Entity Framework Core</li><li>SQL Server</li><li>HTML</li><li>CSS</li><li>JavaScript</li><li>UML</li></ul>
+          <span class="card-cta">View project <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
 
-        <article class="project">
+        <a class="project" href="#p-wellbeing-dashboard">
           <h3>Wellbeing, Sleep &amp; Burnout Dashboard</h3>
-          <p class="meta">Power BI project <span class="sep">·</span> DEPI <span class="sep">·</span> 2026</p>
-          <ul>
-            <li>Analyses 29,863 employee records across six business questions, including burnout by job type, sleep by age group, and sleep and stress by coffee consumption.</li>
-            <li>Four KPI cards, with the SQL written behind each question.</li>
-            <li>Covers satisfaction by burnout level, sleep and burnout across age groups, and the highest-risk age and job segment.</li>
-          </ul>
-          <ul class="tags">
-            <li>Power BI</li><li>SQL</li><li>KPI design</li><li>Data cleaning</li>
-          </ul>
-        </article>
+          <p class="meta"><span>Power BI report</span><span>DEPI</span><span>2026</span></p>
+          <p class="summary">My page of a five-dashboard team report on how social media use affects productivity, sleep and burnout: 29,863 employee records, six questions.</p>
+          <ul class="tags"><li>Power BI</li><li>SQL</li><li>Excel</li><li>Data cleaning</li></ul>
+          <span class="card-cta">View project <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
 
-        <article class="project">
-          <h3><a href="https://github.com/samahatem8888-wq/power-bi-dashboard">Sales &amp; Profit Performance Dashboard</a></h3>
-          <p class="meta">Power BI project <span class="sep">·</span> DEPI <span class="sep">·</span> 2026</p>
-          <ul>
-            <li>Interactive dashboard on sales, profitability, products, regions and customers.</li>
-            <li>KPI cards alongside sales-trend, product-category and payment-method visuals.</li>
-            <li>Slicers and filters on date hierarchy, product category, region and client segment, so net profit can be read against total sales at several levels at once.</li>
-          </ul>
-          <ul class="tags">
-            <li>Power BI</li><li>Slicers</li><li>DAX</li><li>Reporting</li>
-          </ul>
-          <p><a class="repo-link" href="https://github.com/samahatem8888-wq/power-bi-dashboard">Case study and report on GitHub
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></p>
-        </article>
+        <a class="project" href="#p-sales-dashboard">
+          <h3>Sales &amp; Profit Performance Dashboard</h3>
+          <p class="meta"><span>Power BI report</span><span>DEPI</span><span>2026</span></p>
+          <p class="summary">An interactive report on sales, profit, products, regions and customers, built to answer one question at several levels at once: where the profit actually comes from.</p>
+          <ul class="tags"><li>Power BI</li><li>DAX</li><li>Excel</li><li>Data cleaning</li></ul>
+          <span class="card-cta">View project <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
 
-        <article class="project">
+        <a class="project" href="#p-hotel-server">
           <h3>Hotel Server</h3>
-          <p class="meta">Java team project, four people <span class="sep">·</span> E-JUST <span class="sep">·</span> 2025</p>
-          <ul>
-            <li>Hotel server system in Java, applying object-oriented design and data structures.</li>
-            <li>Modular, reusable components, plus a share of the overall system architecture.</li>
-            <li>Delivered on schedule with the rest of the team.</li>
-          </ul>
-          <ul class="tags">
-            <li>Java</li><li>OOP</li><li>Data structures</li>
-          </ul>
-        </article>
+          <p class="meta"><span>Java team project, four people</span><span>E-JUST</span><span>2025</span></p>
+          <p class="summary">A hotel system in Java built to practise object-oriented design and data structures: rooms, guests and bookings, split into parts the team could build separately.</p>
+          <ul class="tags"><li>Java</li><li>Object-oriented design</li><li>Data structures</li></ul>
+          <span class="card-cta">View project <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
 
-        <article class="project">
+        <a class="project" href="#p-food-ordering">
           <h3>Food Ordering System</h3>
-          <p class="meta">Solo Java project</p>
-          <ul>
-            <li>Client and server sides of a food-ordering application: a customer ordering window, an admin window, and a server that handles client sessions.</li>
-            <li>Menu items and drinks modelled as their own classes, with orders and stored data managed through a file manager.</li>
-          </ul>
-          <ul class="tags">
-            <li>Java</li><li>Client–server</li><li>OOP</li>
-          </ul>
-        </article>
+          <p class="meta"><span>Solo Java project</span><span>2025</span></p>
+          <p class="summary">A food-ordering application in two windows and a server: a customer orders, an admin manages the menu, and the server keeps the sessions apart.</p>
+          <ul class="tags"><li>Java</li><li>Client&ndash;server</li><li>Object-oriented design</li><li>File I/O</li></ul>
+          <span class="card-cta">View project <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
 
-        <article class="project">
-          <h3><a href="https://github.com/samahatem8888-wq/xo-game">Tic-Tac-Toe</a></h3>
-          <p class="meta">C++ console game <span class="sep">·</span> 2025</p>
-          <ul>
-            <li>Two-player tic-tac-toe for the terminal, my first project in C++.</li>
-            <li>Turn handling, win detection and a board redrawn on every move.</li>
-          </ul>
-          <ul class="tags">
-            <li>C++</li><li>Console</li>
-          </ul>
-          <p><a class="repo-link" href="https://github.com/samahatem8888-wq/xo-game">Source on GitHub
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></p>
-        </article>
+        <a class="project" href="#p-tic-tac-toe">
+          <h3>Tic-Tac-Toe</h3>
+          <p class="meta"><span>C++ console game</span><span>2025</span></p>
+          <p class="summary">My first C++ project: a two-player tic-tac-toe game for the terminal, with the board redrawn after every move.</p>
+          <ul class="tags"><li>C++</li><li>Console</li></ul>
+          <span class="card-cta">View project <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
 
       </div>
       <p class="more-code">Smaller exercises and the rest of the code live on <a href="https://github.com/samahatem8888-wq">GitHub</a>.</p>
@@ -675,6 +718,196 @@ html{scroll-behavior:smooth}
   </section>
 </main>
 
+  <div class="detail" id="p-gotrip" role="dialog" aria-modal="true" aria-labelledby="h-gotrip">
+    <div class="detail-bar">
+      <div class="wrap">
+        <a href="#projects" class="back-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg> All projects</a>
+        <a href="#projects" class="close-link" aria-label="Close project details">Close</a>
+      </div>
+    </div>
+    <div class="detail-inner">
+      <p class="kicker">Project</p>
+      <h2 id="h-gotrip" tabindex="-1">GoTrip</h2>
+      <p class="detail-meta"><span>Travel planning web app</span><span>Web course project, E-JUST</span><span>2026</span></p>
+      <p class="detail-lead">A travel site that keeps destinations, flights and hotels in one place, and turns them into a trip with a cost attached. The budget is added up on the server, not in the browser, so the number a visitor sees comes from the same data the site is built on.</p>
+      <h3>What it does</h3>
+      <ul><li>Destinations, flights and hotels, each with its own browsing page.</li><li>User accounts and sessions, so a trip and its favourites belong to a person rather than to a browser tab.</li><li>A trip planner that totals the flights and hotels on a trip in the controller and returns the budget to the page.</li></ul>
+      <h3>Stack</h3>
+      <ul class="tags"><li>C#</li><li>ASP.NET Core MVC</li><li>Entity Framework Core</li><li>MySQL</li><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+      <h3>What I did</h3>
+      <ul><li>Built the app on ASP.NET Core MVC, with the data model in Entity Framework Core over MySQL.</li><li>Wrote the controllers and views, including the server-side budget calculation the planner runs on.</li><li>Wrote the project documentation and the diagrams that go with it.</li></ul>
+    </div>
+  </div>
+
+  <div class="detail" id="p-skillmatch" role="dialog" aria-modal="true" aria-labelledby="h-skillmatch">
+    <div class="detail-bar">
+      <div class="wrap">
+        <a href="#projects" class="back-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg> All projects</a>
+        <a href="#projects" class="close-link" aria-label="Close project details">Close</a>
+      </div>
+    </div>
+    <div class="detail-inner">
+      <p class="kicker">Project</p>
+      <h2 id="h-skillmatch" tabindex="-1">SkillMatch</h2>
+      <p class="detail-meta"><span>Career development platform</span><span>Software Engineering team project, E-JUST</span><span>2026</span></p>
+      <p class="detail-lead">A career development platform for university students. It parses a CV, compares the skills on it against the ones a target role asks for, matches the student to internships, and builds a learning roadmap from the gap.</p>
+        <figure>
+          <img src="skillmatch-landing.webp" width="1280" height="691" alt="The SkillMatch landing page in a browser: the heading See your skills, the gaps, and a clear next step, a Create a student account button, and three cards for CV and skills, skill gap, and internships and roadmap." loading="lazy" decoding="async">
+          <figcaption>The landing page of the running app: what the platform does, and the two ways in.</figcaption>
+        </figure>
+        <figure>
+          <img src="skillmatch-signup.webp" width="1280" height="691" alt="The Create a student account page in the SkillMatch app, with fields for full name, email, password and confirm password, and a Register button." loading="lazy" decoding="async">
+          <figcaption>Creating a student account. Admin accounts are made from the admin side, not from this page.</figcaption>
+        </figure>
+        <figure>
+          <img src="skillmatch-mycvs.webp" width="1280" height="691" alt="The My CVs page of the SkillMatch app while logged in: an upload form, and a table listing Sama Hatem CV.pdf uploaded 23 Dec 2026 as the current CV, with seven saved skills below." loading="lazy" decoding="async">
+          <figcaption>The My CVs page while logged in: the uploaded CV marked current, and the seven skills saved from it.</figcaption>
+        </figure>
+        <figure>
+          <img src="skillmatch-myskills.webp" width="1280" height="691" alt="The My saved skills page of the SkillMatch app: a table of skills with a proficiency dropdown and Update and Remove buttons for each, showing Android, Data Analysis, Excel, Java, Power BI and Python at Intermediate." loading="lazy" decoding="async">
+          <figcaption>The skills pulled from the CV, each with a proficiency level the student can change.</figcaption>
+        </figure>
+        <figure>
+          <img src="skillmatch-gap.webp" width="1280" height="691" alt="The skill gap analysis page for Backend Developer in SkillMatch, with Required, Matched and Missing columns: SQL matched, ASP.NET, C#, Communication and Git missing." loading="lazy" decoding="async">
+          <figcaption>The gap analysis for Backend Developer: what the role requires, what the CV already covers, and what is missing.</figcaption>
+        </figure>
+        <figure>
+          <img src="skillmatch-internships.webp" width="1280" height="691" alt="The internship recommendations page in SkillMatch listing a Data Intern role at Cairo Insights and a Backend Intern role at Delta Soft, each with a deadline, matching skills and required skills." loading="lazy" decoding="async">
+          <figcaption>Internships that share at least one skill with the saved profile, with the deadline and the overlap spelled out.</figcaption>
+        </figure>
+        <figure>
+          <img src="skillmatch-roadmap.webp" width="1280" height="691" alt="A saved Cybersecurity Analyst roadmap in SkillMatch: four numbered steps, Learn Communication, Learn Cybersecurity, Learn Linux and Learn Networking, each with a short explanation." loading="lazy" decoding="async">
+          <figcaption>The roadmap: the missing skills turned into ordered steps.</figcaption>
+        </figure>
+      <h3>What it does</h3>
+      <ul><li>Six modules: account management, CV management and parsing, skill gap analysis, internship matching, learning roadmap, and admin management.</li><li>Students add a CV and a target career path; the system reports what is missing and what to learn next.</li><li>An admin side for managing internships, skills and career paths.</li></ul>
+      <h3>Stack</h3>
+      <ul class="tags"><li>.NET 8</li><li>ASP.NET Core MVC</li><li>Entity Framework Core</li><li>SQL Server</li><li>HTML</li><li>CSS</li><li>JavaScript</li><li>UML</li></ul>
+      <h3>What I did</h3>
+      <ul><li>Wrote the SRS, then the DFD, class diagram and architecture the design is built from.</li><li>Kept the model to the entities the SRS allows, so the diagrams and the code describe the same system rather than two versions of it.</li><li>Built the application in ASP.NET Core MVC on .NET 8, with Entity Framework Core and SQL Server behind it.</li></ul>
+    </div>
+  </div>
+
+  <div class="detail" id="p-wellbeing-dashboard" role="dialog" aria-modal="true" aria-labelledby="h-wellbeing-dashboard">
+    <div class="detail-bar">
+      <div class="wrap">
+        <a href="#projects" class="back-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg> All projects</a>
+        <a href="#projects" class="close-link" aria-label="Close project details">Close</a>
+      </div>
+    </div>
+    <div class="detail-inner">
+      <p class="kicker">Project</p>
+      <h2 id="h-wellbeing-dashboard" tabindex="-1">Wellbeing, Sleep &amp; Burnout Dashboard</h2>
+      <p class="detail-meta"><span>Power BI report</span><span>DEPI</span><span>2026</span></p>
+      <p class="detail-lead">My page of a five-dashboard team report on how social media use affects productivity, sleep and burnout. The dataset holds 29,863 employee records, and the page answers six questions about sleep, stress and satisfaction.</p>
+      <h3>What it does</h3>
+      <ul><li>Burnout level by job type, and sleep by age group.</li><li>Sleep and stress set against daily coffee consumption.</li><li>Satisfaction by burnout level, and the age and job segment most at risk.</li></ul>
+      <h3>Stack</h3>
+      <ul class="tags"><li>Power BI</li><li>SQL</li><li>Excel</li><li>Data cleaning</li></ul>
+      <h3>What I did</h3>
+      <ul><li>Wrote the SQL behind the six questions on the page.</li><li>Built the visuals: the KPI cards, the age-group comparison and the burnout breakdown.</li><li>Wrote the page&rsquo;s script and its answers for the project discussion.</li></ul>
+    </div>
+  </div>
+
+  <div class="detail" id="p-sales-dashboard" role="dialog" aria-modal="true" aria-labelledby="h-sales-dashboard">
+    <div class="detail-bar">
+      <div class="wrap">
+        <a href="#projects" class="back-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg> All projects</a>
+        <a href="#projects" class="close-link" aria-label="Close project details">Close</a>
+      </div>
+    </div>
+    <div class="detail-inner">
+      <p class="kicker">Project</p>
+      <h2 id="h-sales-dashboard" tabindex="-1">Sales &amp; Profit Performance Dashboard</h2>
+      <p class="detail-meta"><span>Power BI report</span><span>DEPI</span><span>2026</span></p>
+      <p class="detail-lead">An interactive report on sales, profitability, products, regions and customers. The point of the page is to read net profit against total sales at several levels at once, and to see which slice of the business is carrying the rest.</p>
+        <figure>
+          <img src="dashboard-sales.webp" width="1195" height="560" alt="The Sales and Profit Performance Dashboard with no filter applied: four KPI cards, sales by month, sales by product category, sales by region, net profit against total sales, top ten sub-categories, net profit by category, sales by payment method, and a slicer panel on the right." loading="lazy" decoding="async">
+          <figcaption>The full page: $241.63K in sales and $66.03K net profit across 162 orders, with the slicer panel on the right.</figcaption>
+        </figure>
+        <figure>
+          <img src="sales-dashboard-consumer.webp" width="1171" height="577" alt="The same dashboard filtered to the Consumer client segment, showing $106.83K in sales across 48 orders and the visuals redrawn for that segment." loading="lazy" decoding="async">
+          <figcaption>The same page with the client segment slicer set to Consumer: 48 orders, $106.83K in sales. The cards and every visual move together.</figcaption>
+        </figure>
+      <h3>What it does</h3>
+      <ul><li>Four KPI cards: total sales, net profit, total orders and average order value.</li><li>Sales by month, sales by product category, the ten best sub-categories, and net profit by category.</li><li>Sales by region and by payment method, with net profit set against total sales.</li><li>Slicers on date hierarchy, product category, region and client segment that filter every visual on the page together.</li></ul>
+      <h3>Stack</h3>
+      <ul class="tags"><li>Power BI</li><li>DAX</li><li>Excel</li><li>Data cleaning</li></ul>
+      <h3>What I did</h3>
+      <ul><li>Cleaned and shaped the source data before loading it.</li><li>Built the data model, the measures behind the KPI cards and the page layout.</li><li>Checked the numbers each visual shows against the rows underneath before publishing it.</li></ul>
+        <p class="repo-line"><a class="repo-link" href="https://github.com/samahatem8888-wq/power-bi-dashboard">Case study and report on GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
+    </div>
+  </div>
+
+  <div class="detail" id="p-hotel-server" role="dialog" aria-modal="true" aria-labelledby="h-hotel-server">
+    <div class="detail-bar">
+      <div class="wrap">
+        <a href="#projects" class="back-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg> All projects</a>
+        <a href="#projects" class="close-link" aria-label="Close project details">Close</a>
+      </div>
+    </div>
+    <div class="detail-inner">
+      <p class="kicker">Project</p>
+      <h2 id="h-hotel-server" tabindex="-1">Hotel Server</h2>
+      <p class="detail-meta"><span>Java team project, four people</span><span>E-JUST</span><span>2025</span></p>
+      <p class="detail-lead">A hotel server system in Java, built as a team of four to practise object-oriented design and data structures. The work was in the structure as much as the features: components the rest of the team could use without knowing what is inside them.</p>
+      <h3>What it does</h3>
+      <ul><li>An object-oriented model of the hotel&rsquo;s data, with the data structures chosen for the lookups the system actually makes.</li><li>Modular, reusable components rather than one long program.</li><li>A share of the overall system architecture, agreed with the rest of the team.</li></ul>
+      <h3>Stack</h3>
+      <ul class="tags"><li>Java</li><li>Object-oriented design</li><li>Data structures</li></ul>
+      <h3>What I did</h3>
+      <ul><li>Built my share of the system&rsquo;s components to the interfaces the team agreed on.</li><li>Took part in the architecture decisions, and delivered my part on the team&rsquo;s schedule.</li></ul>
+    </div>
+  </div>
+
+  <div class="detail" id="p-food-ordering" role="dialog" aria-modal="true" aria-labelledby="h-food-ordering">
+    <div class="detail-bar">
+      <div class="wrap">
+        <a href="#projects" class="back-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg> All projects</a>
+        <a href="#projects" class="close-link" aria-label="Close project details">Close</a>
+      </div>
+    </div>
+    <div class="detail-inner">
+      <p class="kicker">Project</p>
+      <h2 id="h-food-ordering" tabindex="-1">Food Ordering System</h2>
+      <p class="detail-meta"><span>Solo Java project</span><span>2025</span></p>
+      <p class="detail-lead">A food-ordering application in Java, written on my own: a customer window, an admin window, and a server that sits between them and keeps client sessions apart.</p>
+      <h3>What it does</h3>
+      <ul><li>A client window where a customer builds an order from the menu.</li><li>An admin window for the menu and the incoming orders.</li><li>A server that handles client sessions.</li><li>Menu items and drinks modelled as their own classes, with orders and stored data handled through a file manager.</li></ul>
+      <h3>Stack</h3>
+      <ul class="tags"><li>Java</li><li>Client&ndash;server</li><li>Object-oriented design</li><li>File I/O</li></ul>
+      <h3>What I did</h3>
+      <ul><li>Designed the class structure, then wrote the client, the admin window and the server.</li><li>Kept the stored data in files through a manager class, so the application could run without a database.</li></ul>
+    </div>
+  </div>
+
+  <div class="detail" id="p-tic-tac-toe" role="dialog" aria-modal="true" aria-labelledby="h-tic-tac-toe">
+    <div class="detail-bar">
+      <div class="wrap">
+        <a href="#projects" class="back-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg> All projects</a>
+        <a href="#projects" class="close-link" aria-label="Close project details">Close</a>
+      </div>
+    </div>
+    <div class="detail-inner">
+      <p class="kicker">Project</p>
+      <h2 id="h-tic-tac-toe" tabindex="-1">Tic-Tac-Toe</h2>
+      <p class="detail-meta"><span>C++ console game</span><span>2025</span></p>
+      <p class="detail-lead">My first C++ project: a two-player tic-tac-toe game that runs in the terminal. The board is redrawn after every move, taken squares show the player who took them, and free squares keep their number so the next player knows what to type.</p>
+        <figure>
+          <img src="tic-tac-toe.webp" width="800" height="1004" alt="A terminal running the compiled Tic-Tac-Toe program: the board drawn after each move, ending with X winning on the diagonal." loading="lazy" decoding="async">
+          <figcaption>The compiled program, run from the repository source: a full game, ending with X winning on the diagonal.</figcaption>
+        </figure>
+      <h3>What it does</h3>
+      <ul><li>Turn handling that alternates between the two players.</li><li>Win detection across every row, column and both diagonals.</li><li>A board redrawn after each move, with invalid and already-taken positions rejected.</li></ul>
+      <h3>Stack</h3>
+      <ul class="tags"><li>C++</li><li>Console</li></ul>
+      <h3>What I did</h3>
+      <ul><li>Wrote it as my first C++ program, and kept it in a public repository as the starting point of everything after it.</li></ul>
+        <p class="repo-line"><a class="repo-link" href="https://github.com/samahatem8888-wq/xo-game">Source on GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
+    </div>
+  </div>
+
+
 <footer>
   <div class="wrap footer-inner">
     <p style="margin:0">© 2026 Sama Hatem · Alexandria, Egypt</p>
@@ -734,6 +967,60 @@ html{scroll-behavior:smooth}
       }
     });
   }
+})();
+</script>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  var main = document.getElementById('main');
+  var openId = null;
+
+  function currentDetail() {
+    var id = location.hash.replace('#', '');
+    if (!id) return null;
+    var el = document.getElementById(id);
+    return el && el.classList.contains('detail') ? el : null;
+  }
+
+  function sync() {
+    var el = currentDetail();
+    if (el) {
+      root.classList.add('modal-open');
+      if (main) main.setAttribute('aria-hidden', 'true');
+      el.scrollTop = 0;
+      var h = el.querySelector('h2');
+      if (h && openId !== el.id) { h.focus({ preventScroll: true }); }
+      openId = el.id;
+    } else {
+      root.classList.remove('modal-open');
+      if (main) main.removeAttribute('aria-hidden');
+      openId = null;
+    }
+  }
+
+  window.addEventListener('hashchange', sync);
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && currentDetail()) {
+      e.preventDefault();
+      location.hash = '#projects';
+    }
+  });
+
+  // Return focus to the card that opened the detail when it closes.
+  var returnTo = null;
+  document.querySelectorAll('.project').forEach(function (a) {
+    a.addEventListener('click', function () { returnTo = a; });
+  });
+  window.addEventListener('hashchange', function () {
+    if (!currentDetail() && returnTo) {
+      returnTo.focus({ preventScroll: true });
+      returnTo = null;
+    }
+  });
+
+  sync();
 })();
 </script>
 </body>
